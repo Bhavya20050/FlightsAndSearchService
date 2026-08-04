@@ -14,7 +14,8 @@ class CityRepository{
             return city;
         }
         catch(error){
-            console.log("Something wnet wrong in repository layer");    
+            console.log("Something wnet wrong in repository layer");  
+            console.log(error);  
         }
       }
 
@@ -51,11 +52,11 @@ class CityRepository{
       //show or get city
       async getCity(cityId){
         try{
-            const city=await City.findByPk(cityId);\
+            const city=await City.findByPk(cityId);
             return city;
         }
         catch(error){
-            conosole.log("Something went wrong in repository layer");
+            console.log("Something went wrong in repository layer");
         }
       }
 }
