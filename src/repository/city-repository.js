@@ -45,7 +45,7 @@ class CityRepository{
             // });
             // return city;
             const city=await City.findByPk(cityId);
-            city.nmae=data.name;
+            city.name=data.name;
             await city.save();
             return city;
         }
@@ -63,6 +63,17 @@ class CityRepository{
         catch(error){
             console.log("Something went wrong in repository layer");
         }
+      }
+
+      async getAllCities(){
+        try{
+            const cities=await City.findAll();
+            return cities;
+        }
+         catch(error){
+            console.log("Something went wrong in repository layer");
+        }
+
       }
 }
 
