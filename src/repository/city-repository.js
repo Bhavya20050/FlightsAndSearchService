@@ -22,7 +22,7 @@ class CityRepository{
       //delete city
       async deleteCity(cityId){//direct id pass krdi otherwiise we can also share obj then use obj.cityId
         try{
-            await Cty.destroy({
+            await City.destroy({
                 where:{
                     id:cityId
                 }
@@ -35,13 +35,18 @@ class CityRepository{
       }
 
       //update city
-      async updataCity(cityId,data){//data is an object which contains the data to be updated
+      async updateCity(cityId,data){//data is an object which contains the data to be updated
         try{
-            const city=await City.update(data,{
-                where:{
-                    id:cityId
-                }
-            });
+            //this approacjh is also correct but we can also dont return updated data
+            // const city=await City.update(data,{
+            //     where:{
+            //         id:cityId
+            //     }
+            // });
+            // return city;
+            const city=await City.findByPk(cityId);
+            city.nmae=data.name;
+            await city.save();
             return city;
         }
         catch(error){
