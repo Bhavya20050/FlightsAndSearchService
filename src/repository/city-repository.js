@@ -1,3 +1,4 @@
+const {Op}=require('sequelize');
 const {City}=require("../models/index");
 
 //abb ek class bnayega jismie hum city ko create delete ke functions bnayenge
@@ -65,8 +66,18 @@ class CityRepository{
         }
       }
 
-      async getAllCities(){
+      async getAllCities(filter){//filter is an object which contains the filter criteria 
         try{
+            if(filter.name){
+                const cities=await City.findAll({
+                    where:{
+                        name:{
+                            [Op.startsWith]:filter.name
+                        }
+                    }
+                });
+                return cities; 
+            }
             const cities=await City.findAll();
             return cities;
         }
