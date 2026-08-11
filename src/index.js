@@ -1,8 +1,14 @@
-const express = require('express');
+  const express = require('express');
 const bodyParser=require('body-parser');
 
 const {PORT} = require('./config/serverConfig');
 const ApiRoutes=require('./routes/index');
+
+const {Airport,City}=require('./models/index');
+const db=require("./models/index");
+
+
+const {Airplane}=require("./models/index");
 
 const setupAndStartServer = () => {
 
@@ -13,8 +19,16 @@ const setupAndStartServer = () => {
 
     app.use('/api',ApiRoutes);
 
-    app.listen(PORT,()=>{
+    app.listen(PORT,async ()=>{
         console.log(`Server is running on port ${PORT}`);
+        if(process.env.SYNC_DB){
+            await db.sequelize.sync({alter:true});
+        }
+        // const airports=await Airport.findAll();
+        // console.log(airports);
+        await Airplane.create({
+            modelNumber:"Bombardier CRJ"
+        })
     })
 }
 
