@@ -26,9 +26,9 @@ const setupAndStartServer = () => {
         }
         // const airports=await Airport.findAll();
         // console.log(airports);
-        await Airplane.create({
-            modelNumber:"Bombardier CRJ"
-        })
+        // await Airplane.create({
+        //     modelNumber:"Bombardier CRJ"
+        // })
     })
 }
 
